@@ -68,6 +68,7 @@ Every tool page follows this skeleton:
 
 - **Page head:** the title (the tool's full name) and a one-sentence subtitle, with no pill/badge above the title. The client found it redundant, since it repeated the title.
 - **Grid:** `.page` is 380px for inputs plus 1fr for results, and stacks into one column under 980px. Put results-heavy content in the right column.
+- **Shrinkable columns:** a tool with its own grid class must also get `min-width: 0` on its columns (see `.page > *, .cc-page > *, …` in the CSS). Otherwise a chart drawn at desktop width stops the columns shrinking, and the page scrolls sideways on phones.
 - **Order of the results column:** summary cards (`.kpi-row`) first, then the main table or editable area, then charts.
 
 ### Registering a new page (3 edits + 1 optional)

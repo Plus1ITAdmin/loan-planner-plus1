@@ -221,7 +221,8 @@
     gap: 28px;
     align-items: start;
   }
-  .page > * { min-width: 0; }
+  /* let grid columns shrink below their content (wide charts/tables), on every tool page */
+  .page > *, .cc-page > *, .wc-page > *, .bg-page > * { min-width: 0; }
   @media (max-width: 980px) {
     .page { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
     .topbar-inner { padding: 12px 20px; }
