@@ -102,7 +102,7 @@ Every tool page follows this skeleton:
 | `.ctable` | Comparison table | Total row is dark ink with `--brand-light` total. |
 | `.schedule-table` in `.schedule-host` | Long scrolling table | Sticky header, 460px max height, hairline rules. |
 | `.chart-host` > `.chart-wrap` | Chart.js container | 320px tall (240px for secondary charts). |
-| `.hero`, `.window`, `.tool-card` | Home page only | Don't reuse on tool pages. |
+| `.hero`, `.window`, `.tool-card` | Home page only | Don't reuse on tool pages. The hero says only "Pick a tool to get started" (client's request: no extra text), followed by the two buttons and the example preview. |
 
 ### Tables inside a budget-style editor (`.bg-table`)
 - **Main sections** (Income, Expenses) are orange caps labels with a thin rule above, not coloured bands. **Sub-sections** (Fixed costs, Variable costs) are smaller muted caps.
@@ -160,7 +160,14 @@ The client's preference is **simple sheets that look like the original spreadshe
 - Don't put `--brand` orange text on white; use `--brand-text`.
 - Don't add `localStorage` or network calls; the site must work offline once loaded, and client figures shouldn't persist on shared computers.
 
-## 9. Accessibility
+## 9. Phones (≤760px)
+
+- **Header:** logo and a compact "Export" button share the top row, and the tabs sit underneath in one row you can swipe. The header background is solid. The " to Excel" part of the button label is wrapped in `.export-more` and hidden on phones; keep that markup.
+- **Inputs:** `.field-grid` becomes one field per row. A tool with its own two-column input grid should do the same.
+- **Wide tables:** avoid sideways scrolling for anything people edit. The budget table switches to two-line rows under 640px (name on top; amount, frequency and the selected period's value underneath) and hides the other period columns. Read-only tables (schedules, rate tables) may scroll sideways inside their own box.
+- **Check:** at 390px wide (an iPhone), on every tab, the page itself must never scroll sideways.
+
+## 10. Accessibility
 
 - **Real elements:** use real `<button>`, `<a>`, `<input>`/`<select>` with a `<label>`. Icon-only buttons get `title` or `aria-label`.
 - **Contrast:** text must reach 4.5:1 contrast (3:1 for 24px+). The tokens above already pass; check any new pairing.
@@ -168,7 +175,7 @@ The client's preference is **simple sheets that look like the original spreadshe
 - **Tabs:** tab buttons keep `role="tab"`, `aria-selected` and `aria-controls`; panels keep `role="tabpanel"`.
 - **Reduced motion:** `prefers-reduced-motion` turns off the reveal animation. Keep any new motion behind the same check.
 
-## 10. Before you ship a change — checklist
+## 11. Before you ship a change — checklist
 
 1. Open every tab: no console errors, and charts draw at full size after switching tabs.
    Scrolling must stay smooth. If a change adds big shadows, blur or animation, test scrolling with the CPU slowed down 4× in Chrome DevTools (Performance tab).
